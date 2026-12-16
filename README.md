@@ -82,7 +82,7 @@ Every method is available on both `VaneformClient` (sync) and `AsyncVaneformClie
 | `get_domain(domain, *, include=None)` | `GET /api/v1/domains/{domain}` | Cached domain snapshot (`scale`, `registry`, `profile`, `popularity`, optional `baidu`, Pro `search`). |
 | `compare_domains(domains, *, view=None, mode=None)` | `GET /api/v1/bulk` | Side-by-side scale and registry comparison for up to 30 domains (Pro) or 3 domains (Free). |
 | `get_keyword(query, *, country=None)` | `GET /api/v1/keyword` | Keyword search volume, CPC, difficulty, trend, and Google SERP occupancy (Pro plan). |
-| `get_account()` | `GET /api/v1/account` | Current plan tier, daily lookup quota, research credits, and bulk traffic balance (`0` credits). |
+| `get_account()` | `GET /api/v1/account` | Current plan tier, daily lookup quota, research credits, and bulk traffic balance (`bulk_traffic` field). |
 
 ## AI Agent Tool Snippets (LangChain / CrewAI)
 
