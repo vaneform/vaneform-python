@@ -141,8 +141,11 @@ with VaneformClient() as client:
 
 ## Ecosystem & Integrations
 
+- **Interactive Colab / Jupyter Notebook:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vaneform/vaneform-python/blob/main/notebooks/bulk_domain_traffic_and_rdap_analysis.ipynb) ([`notebooks/bulk_domain_traffic_and_rdap_analysis.ipynb`](notebooks/bulk_domain_traffic_and_rdap_analysis.ipynb))
 - **Bulk Traffic API & Credit Packs:** https://vaneform.com/bulk-api
 - **API & MCP Documentation:** https://vaneform.com/docs/api
+- **TypeScript / JS SDK (`npm install vaneform`):** https://www.npmjs.com/package/vaneform
+- **Go SDK (`pkg.go.dev`):** https://pkg.go.dev/github.com/vaneform/vaneform-go
 - **RapidAPI Hub:** https://rapidapi.com/qizhengjiang/api/vaneform-website-traffic-domain-analytics
 - **Apify Store (`vaneform-bulk-traffic-checker`):** https://apify.com/jqzdev/vaneform-bulk-traffic-checker
 - **n8n Community Node (`n8n-nodes-vaneform`):** https://www.npmjs.com/package/n8n-nodes-vaneform
