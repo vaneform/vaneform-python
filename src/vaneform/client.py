@@ -330,7 +330,7 @@ class VaneformClient(_BaseVaneformClient):
         *,
         include: str | Sequence[str] | None = None,
     ) -> dict[str, Any]:
-        """Read a cached multi-family domain intelligence snapshot."""
+        """Read a domain snapshot. Free and Pro check cached data first. When requested, missing monthly visits and missing or expired registration records are checked independently."""
         path, params = self._get_domain_args(domain, include=include)
         return self._request("GET", path, params=params)
 
@@ -444,7 +444,7 @@ class AsyncVaneformClient(_BaseVaneformClient):
         *,
         include: str | Sequence[str] | None = None,
     ) -> dict[str, Any]:
-        """Read a cached multi-family domain intelligence snapshot."""
+        """Read a domain snapshot. Free and Pro check cached data first. When requested, missing monthly visits and missing or expired registration records are checked independently."""
         path, params = self._get_domain_args(domain, include=include)
         return await self._request("GET", path, params=params)
 

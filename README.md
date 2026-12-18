@@ -2,7 +2,7 @@
 
 Official Python SDK for the **[Vaneform](https://vaneform.com)** Website Traffic & Domain Intelligence API.
 
-Retrieve live monthly website traffic estimates, batch domain traffic (up to 100 domains per call), cached multi-family domain snapshots, side-by-side domain comparisons, keyword demand data, and account credit balances with sync and async `httpx` clients.
+Retrieve live monthly website traffic estimates, batch domain traffic (up to 100 domains per call), domain snapshots, side-by-side domain comparisons, keyword demand data, and account credit balances with sync and async `httpx` clients.
 
 ## Installation
 
@@ -26,7 +26,7 @@ with VaneformClient() as client:
     item = traffic["results"][0]
     print(item["normalized_domain"], item["global_visits"], item["as_of_month"])
 
-    # Cached multi-family domain snapshot (GET /api/v1/domains/{domain})
+    # Cache-first domain snapshot (GET /api/v1/domains/{domain})
     snapshot = client.get_domain("openai.com")
     print(snapshot["scale"]["visits"], snapshot["registry"]["registrar"])
 
@@ -79,7 +79,7 @@ Every method is available on both `VaneformClient` (sync) and `AsyncVaneformClie
 | --- | --- | --- |
 | `lookup_traffic(domain)` | `GET /api/v1/traffic/lookup` | Live monthly traffic, rank, top countries, 3-month history, channel mix, and engagement metrics for 1 domain. |
 | `bulk_traffic(domains, *, idempotency_key=None)` | `POST /api/v1/traffic/bulk` | Batch traffic lookup for 1–100 domains with optional `Idempotency-Key` replay safety. |
-| `get_domain(domain, *, include=None)` | `GET /api/v1/domains/{domain}` | Cached domain snapshot (`scale`, `registry`, `profile`, `popularity`, optional `baidu`, Pro `search`). |
+| `get_domain(domain, *, include=None)` | `GET /api/v1/domains/{domain}` | Domain snapshot (`scale`, `registry`, `profile`, `popularity`, optional `baidu`, Pro `search`). Free and Pro check cached data first. When requested, missing monthly visits and missing or expired registration records are checked independently. |
 | `compare_domains(domains, *, view=None, mode=None)` | `GET /api/v1/bulk` | Side-by-side scale and registry comparison for up to 30 domains (Pro) or 3 domains (Free). |
 | `get_keyword(query, *, country=None)` | `GET /api/v1/keyword` | Keyword search volume, CPC, difficulty, trend, and Google SERP occupancy (Pro plan). |
 | `get_account()` | `GET /api/v1/account` | Current plan tier, daily lookup quota, research credits, and bulk traffic balance (`bulk_traffic` field). |
